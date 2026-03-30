@@ -80,13 +80,8 @@
         }
 
         .image-placeholder {
-            background: linear-gradient(110deg, #f3f4f6 8%, #e5e7eb 18%, #f3f4f6 33%);
-            background-size: 200% 100%;
-            animation: shine 1.5s linear infinite;
-        }
-
-        @keyframes shine {
-            to { background-position-x: -200%; }
+            background: #f3f4f6;
+            position: relative;
         }
     </style>
 </head>
@@ -121,17 +116,18 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
                 
-                <!-- Colonne Gauche : Affiche Vidéo (Taille équilibrée) -->
-                <div class="relative group w-full max-w-sm mx-auto">
-                    <div class="image-placeholder rounded-sm aspect-[4/5] w-full overflow-hidden shadow-2xl">
+                <!-- Colonne Gauche : Affiche Vidéo (Ratio 1:1 Carré Fidèle 2080x2080) -->
+                <div class="relative group w-full max-w-md mx-auto">
+                    <div class="image-placeholder rounded-sm aspect-square w-full overflow-hidden shadow-2xl">
                         <a href="https://www.facebook.com/share/r/17ADJuU1sK/" target="_blank" rel="noopener noreferrer" class="block relative h-full w-full border border-gray-100 hover:border-brand transition-colors duration-300">
+                            <!-- object-contain garantit que l'image est vue en entier sans zoom -->
                             <img src="https://i.postimg.cc/SKPBHH5W/ivoire-fitness.png" 
                                  alt="Affiche Ivoire Fitness" 
-                                 class="w-full h-full object-cover" 
+                                 class="w-full h-full object-contain bg-white" 
                                  fetchpriority="high"
                                  decoding="sync">
                             
-                            <div class="absolute inset-0 bg-black bg-opacity-10 flex flex-col items-center justify-center group-hover:bg-opacity-30 transition-all duration-300">
+                            <div class="absolute inset-0 bg-black bg-opacity-5 flex flex-col items-center justify-center group-hover:bg-opacity-20 transition-all duration-300">
                                 <div class="w-16 h-16 bg-brand rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300 mb-4 text-white">
                                     <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 20 20">
                                         <path d="M4 4l12 6-12 6z"></path>
@@ -149,105 +145,109 @@
                 <div id="formulaire-inscription" class="relative w-full max-w-md mx-auto scroll-mt-28">
                     <div class="absolute -inset-1 bg-brand opacity-5 blur-xl rounded-lg"></div>
                     
-                    <div class="bg-white border border-gray-100 p-8 md:p-10 relative rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.05)]">
-                        <div class="text-center mb-8">
-                            <h2 class="text-2xl md:text-3xl font-bold uppercase tracking-wider mb-3 text-gray-900">Réservez votre place</h2>
-                            <p class="text-brand font-bold text-sm uppercase tracking-widest bg-brand bg-opacity-10 inline-block px-4 py-2 rounded-full mb-6">
-                                Entrée 100% Gratuite
-                            </p>
-                            
-                            <div class="flex flex-col space-y-4 text-sm font-medium tracking-wide text-gray-700 bg-gray-50 p-5 border border-gray-200 rounded-sm text-left">
-                                <div class="flex items-center text-xs">
-                                    <span class="text-brand font-bold mr-2 uppercase tracking-widest">DATE :</span> Samedi 11 Avril 2026 (08H00 - 20H00)
-                                </div>
-                                <div class="flex items-start text-xs">
-                                    <span class="text-brand font-bold mr-2 mt-0.5 uppercase tracking-widest">LIEU :</span> 
-                                    <div>
-                                        Marcory Remblais (Face Grand Marché)<br>
-                                        <a href="https://www.google.com/maps/place/IVOIRE+FITNESS/data=!4m2!3m1!1s0x0:0x8c4030b478c054f0?sa=X&ved=1t:2428&ictx=111" target="_blank" rel="noopener noreferrer" class="text-brand hover:text-brand-dark uppercase tracking-widest underline transition-colors mt-2 inline-block font-bold">
-                                            Voir sur Google Maps
-                                        </a>
+                    <div class="bg-white border border-gray-100 p-8 md:p-10 relative rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.05)] min-h-[500px] flex flex-col justify-center">
+                        <div id="form-content">
+                            <div class="text-center mb-8">
+                                <h2 class="text-2xl md:text-3xl font-bold uppercase tracking-wider mb-3 text-gray-900">Réservez votre place</h2>
+                                <p class="text-brand font-bold text-sm uppercase tracking-widest bg-brand bg-opacity-10 inline-block px-4 py-2 rounded-full mb-6">
+                                    Entrée 100% Gratuite
+                                </p>
+                                
+                                <div class="flex flex-col space-y-4 text-sm font-medium tracking-wide text-gray-700 bg-gray-50 p-5 border border-gray-200 rounded-sm text-left">
+                                    <div class="flex items-center text-xs">
+                                        <span class="text-brand font-bold mr-2 uppercase tracking-widest">DATE :</span> Samedi 11 Avril 2026 (08H00 - 20H00)
+                                    </div>
+                                    <div class="flex items-start text-xs">
+                                        <span class="text-brand font-bold mr-2 mt-0.5 uppercase tracking-widest">LIEU :</span> 
+                                        <div>
+                                            Marcory Remblais (Face Grand Marché)<br>
+                                            <a href="https://www.google.com/maps/place/IVOIRE+FITNESS/data=!4m2!3m1!1s0x0:0x8c4030b478c054f0?sa=X&ved=1t:2428&ictx=111" target="_blank" rel="noopener noreferrer" class="text-brand hover:text-brand-dark uppercase tracking-widest underline transition-colors mt-2 inline-block font-bold">
+                                                Voir sur Google Maps
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        
-                        <form id="booking-form" data-action="https://api.sheetmonkey.io/form/9yWn4yijAaYjxS9VJHeCsU" method="POST" class="space-y-6">
-                            <input type="hidden" name="Date d'inscription" value="x-sheetmonkey-current-date-time" />
-
-                            <div>
-                                <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Nom complet *</label>
-                                <input type="text" name="nom" required class="input-premium" placeholder="Votre nom et prénom">
-                            </div>
                             
-                            <div>
-                                <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Téléphone / WhatsApp *</label>
-                                <input type="tel" name="whatsapp" value="225 " required class="input-premium" placeholder="225 00 00 00 00 00">
-                            </div>
+                            <!-- Formulaire géré manuellement -->
+                            <form id="booking-form" onsubmit="return false;" class="space-y-6">
+                                <!-- Le champ Date est désormais rempli en JS avant l'envoi -->
+                                <input type="hidden" id="field-date" name="Date d'inscription" value="" />
 
-                            <div>
-                                <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-3 font-bold">Lieu d'habitation *</label>
-                                <div class="flex flex-wrap gap-2">
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Abobo" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Abobo</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Adjamé" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Adjamé</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Cocody" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Cocody</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Koumassi" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Koumassi</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Marcory" class="peer sr-only" checked>
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Marcory</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Plateau" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Plateau</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Port-Bouët" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Port-Bouët</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Treichville" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Treichville</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Yopougon" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Yopougon</div>
-                                    </label>
-                                    <label class="cursor-pointer">
-                                        <input type="radio" name="commune" value="Autre" class="peer sr-only">
-                                        <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Autre</div>
-                                    </label>
+                                <div>
+                                    <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Nom complet *</label>
+                                    <input type="text" id="field-nom" name="nom" required class="input-premium" placeholder="Votre nom et prénom">
                                 </div>
-                            </div>
+                                
+                                <div>
+                                    <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Téléphone / WhatsApp *</label>
+                                    <input type="tel" id="field-whatsapp" name="whatsapp" value="225 " required class="input-premium" placeholder="225 00 00 00 00 00">
+                                </div>
 
-                            <div>
-                                <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Objectif principal (Facultatif)</label>
-                                <select name="objectif" class="input-premium appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%236b7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.2em_1.2em] bg-[right_0.75rem_center] bg-no-repeat cursor-pointer text-sm">
-                                    <option value="">Sélectionnez un objectif</option>
-                                    <option value="Perte de poids">Perte de poids</option>
-                                    <option value="Musculation">Musculation / Prise de masse</option>
-                                    <option value="Remise en forme">Remise en forme</option>
-                                    <option value="Endurance">Endurance / Cardio</option>
-                                    <option value="Bien-être">Yoga / Souplesse / Bien-être</option>
-                                    <option value="Sportif haut niveau">Préparation physique spécifique</option>
-                                </select>
-                            </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-3 font-bold">Lieu d'habitation *</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Abobo" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Abobo</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Adjamé" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Adjamé</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Cocody" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Cocody</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Koumassi" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Koumassi</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Marcory" class="peer sr-only" checked>
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Marcory</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Plateau" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Plateau</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Port-Bouët" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Port-Bouët</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Treichville" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Treichville</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Yopougon" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Yopougon</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="commune" value="Autre" class="peer sr-only">
+                                            <div class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-md text-[10px] font-medium text-gray-600 peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:bg-gray-100 transition-all">Autre</div>
+                                        </label>
+                                    </div>
+                                </div>
 
-                            <button type="submit" id="submit-btn" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-5 px-8 uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-[0_10px_20px_rgba(211,47,47,0.2)] hover:-translate-y-1">
-                                Obtenir mon pass gratuit
-                            </button>
-                        </form>
+                                <div>
+                                    <label class="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-bold">Objectif principal (Facultatif)</label>
+                                    <select name="objectif" class="input-premium appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%236b7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.2em_1.2em] bg-[right_0.75rem_center] bg-no-repeat cursor-pointer text-sm">
+                                        <option value="">Sélectionnez un objectif</option>
+                                        <option value="Perte de poids">Perte de poids</option>
+                                        <option value="Musculation">Musculation / Prise de masse</option>
+                                        <option value="Remise en forme">Remise en forme</option>
+                                        <option value="Endurance">Endurance / Cardio</option>
+                                        <option value="Bien-être">Yoga / Souplesse / Bien-être</option>
+                                        <option value="Sportif haut niveau">Préparation physique spécifique</option>
+                                    </select>
+                                </div>
+
+                                <button type="button" id="submit-btn" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-5 px-8 uppercase tracking-widest text-sm transition-all duration-300 mt-4 shadow-lg hover:-translate-y-1">
+                                    Obtenir mon pass gratuit
+                                </button>
+                            </form>
+                        </div>
                         
                         <!-- Message de succès -->
                         <div id="success-message" class="hidden text-center py-6 animate-fadeIn">
@@ -299,16 +299,6 @@
                         <span class="font-medium text-gray-800 text-sm md:text-base leading-tight">Sessions d'initiation au Taekwondo pour les enfants.</span>
                     </li>
                 </ul>
-
-                <div class="mt-16">
-                    <h3 class="text-xl font-bold uppercase tracking-wider mb-8 text-gray-900">Cours à découvrir</h3>
-                    <div class="flex flex-wrap justify-center gap-4 text-[10px] tracking-widest uppercase">
-                        <span class="bg-white border border-gray-200 px-6 py-3 shadow-sm font-bold">Bodyattack</span>
-                        <span class="bg-white border border-gray-200 px-6 py-3 shadow-sm font-bold">Bodypump</span>
-                        <span class="bg-white border border-gray-200 px-6 py-3 shadow-sm font-bold">Bodycombat</span>
-                        <span class="bg-white border border-gray-200 px-6 py-3 shadow-sm font-bold">Pilates</span>
-                    </div>
-                </div>
             </div>
         </div>
     </main>
@@ -317,7 +307,6 @@
         <div class="max-w-7xl mx-auto px-4">
             <img src="https://i.postimg.cc/ZRnJkrVW/LOGO-ALUPLEX-pdf-(1).png" alt="Logo Ivoire Fitness" class="h-24 md:h-28 object-contain mx-auto mb-6 opacity-90" loading="lazy">
             <p class="text-gray-900 font-bold text-lg mb-4 uppercase tracking-widest">Infoline : +225 07 13 70 73 73</p>
-            
             <a href="https://www.facebook.com/Ivoirefitness" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 text-gray-500 hover:bg-[#1877F2] hover:text-white transition-all duration-300 shadow-sm hover:shadow-md mb-6">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
             </a>
@@ -333,44 +322,86 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('booking-form');
-            if (!form) return;
+            const submitBtn = document.getElementById('submit-btn');
+            const formContent = document.getElementById('form-content');
+            const successMessage = document.getElementById('success-message');
+            const promoText = document.getElementById('promo-text');
+            const bookingForm = document.getElementById('booking-form');
+            const sheetMonkeyAction = "https://api.sheetmonkey.io/form/9yWn4yijAaYjxS9VJHeCsU";
 
-            form.addEventListener('submit', function(e) {
+            if (!submitBtn) return;
+
+            submitBtn.addEventListener('click', async (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                
-                const btn = document.getElementById('submit-btn');
-                const action = form.getAttribute('data-action');
-                
-                btn.innerHTML = 'Validation...';
-                btn.disabled = true;
-                btn.classList.add('opacity-50', 'cursor-not-allowed');
 
-                const data = new FormData(form);
-                fetch(action, { 
-                    method: 'POST', 
-                    body: data,
-                    mode: 'no-cors' 
-                }).catch(() => {});
+                // 1. Validation manuelle
+                const nom = document.getElementById('field-nom').value.trim();
+                const whatsapp = document.getElementById('field-whatsapp').value.trim();
+                
+                if (nom === "" || whatsapp === "" || whatsapp === "225") {
+                    bookingForm.reportValidity();
+                    return;
+                }
 
+                // 2. Génération de l'heure Abidjan en Français
+                const now = new Date();
+                const options = {
+                    timeZone: 'Africa/Abidjan',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+                const formatter = new Intl.DateTimeFormat('fr-FR', options);
+                const parts = formatter.formatToParts(now);
+                
+                // On construit : JJ/MM/AAAA HH:mm:ss
+                const day = parts.find(p => p.type === 'day').value;
+                const month = parts.find(p => p.type === 'month').value;
+                const year = parts.find(p => p.type === 'year').value;
+                const hour = parts.find(p => p.type === 'hour').value;
+                const minute = parts.find(p => p.type === 'minute').value;
+                const second = parts.find(p => p.type === 'second').value;
+                
+                const formattedDate = `${day}/${month}/${year} ${hour}:${minute}:${second}`;
+                document.getElementById('field-date').value = formattedDate;
+
+                // 3. Changement visuel immédiat
+                submitBtn.innerHTML = 'Traitement...';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = "0.5";
+
+                // 4. Préparation et envoi silencieux
+                const formData = new FormData(bookingForm);
+                
+                try {
+                    fetch(sheetMonkeyAction, {
+                        method: 'POST',
+                        body: formData,
+                        mode: 'no-cors'
+                    });
+                } catch (err) {
+                    console.log("Envoi silencieux");
+                }
+
+                // 5. Affichage définitif et permanent
                 setTimeout(() => {
-                    form.classList.add('hidden');
-                    document.getElementById('promo-text').classList.add('hidden');
+                    if (formContent) formContent.style.display = 'none';
+                    if (promoText) promoText.style.display = 'none';
                     
-                    const success = document.getElementById('success-message');
-                    success.classList.remove('hidden');
+                    successMessage.classList.remove('hidden');
+                    successMessage.style.display = 'block';
                     
                     const container = document.getElementById('formulaire-inscription');
                     window.scrollTo({ 
                         top: container.offsetTop - 100, 
                         behavior: 'smooth' 
                     });
-
-                    form.onsubmit = (event) => { event.preventDefault(); return false; };
                 }, 400);
-
-                return false;
             });
         });
     </script>
